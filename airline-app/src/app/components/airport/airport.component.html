@@ -1,0 +1,38 @@
+<div class="airport-container">
+  <h2>Airports</h2>
+
+  <!-- Add Airport Button -->
+  <button mat-raised-button color="primary" routerLink="/add-airport" class="add-button">
+    <mat-icon>add</mat-icon> Add Airport
+  </button>
+
+  <!-- Airport List -->
+  <div *ngIf="airports && airports.length > 0; else noAirports" class="airport-list">
+    <mat-card *ngFor="let airport of airports" class="airport-card">
+      <mat-card-header>
+        <mat-card-title>{{ airport.name }}</mat-card-title>
+        <mat-card-subtitle>{{ airport.city }}, {{ airport.country }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>IATA Code:</strong> {{ airport.iataCode }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-icon-button color="primary" [routerLink]="['/edit-airport', airport.id]">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteAirport(airport.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- No Airports Message -->
+  <ng-template #noAirports>
+    <mat-card class="no-airports-card">
+      <mat-card-content>
+        <p>No airports found. Please add a new airport.</p>
+      </mat-card-content>
+    </mat-card>
+  </ng-template>
+</div>

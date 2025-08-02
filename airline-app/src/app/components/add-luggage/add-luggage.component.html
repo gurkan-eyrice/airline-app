@@ -1,0 +1,32 @@
+<div class="container">
+    <h2>Add Luggage</h2>
+  
+    <form (ngSubmit)="saveLuggage(luggageForm)" #luggageForm="ngForm">
+      <div class="form-group">
+        <label for="passenger">Passenger</label>
+        <select id="passenger" class="form-control" [(ngModel)]="luggage.passengerId" name="passengerId" required>
+          <option *ngFor="let passenger of passengers" [value]="passenger.id">
+            {{ passenger.firstName }} {{ passenger.lastName }}
+          </option>
+        </select>
+      </div>
+  
+      <div class="form-group">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" class="form-control" [(ngModel)]="luggage.weight" name="weight" required />
+      </div>
+  
+      <div class="form-group">
+        <label for="luggageType">Luggage Type</label>
+        <input type="text" id="luggageType" class="form-control" [(ngModel)]="luggage.luggageType" name="luggageType" required />
+      </div>
+  
+      <div class="form-group">
+        <label for="price">Price ($)</label>
+        <input type="number" id="price" class="form-control" [(ngModel)]="luggage.price" name="price" required />
+      </div>
+  
+      <button type="submit" class="btn btn-success">Add Luggage</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    </form>
+</div>

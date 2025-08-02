@@ -1,0 +1,65 @@
+<div class="container">
+    <h2>Passengers</h2>
+  
+    <!-- Passenger List -->
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Date of Birth</th>
+          <th>Passport Number</th>
+          <th>Nationality</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let passenger of passengers">
+          <td>{{ passenger.firstName }}</td>
+          <td>{{ passenger.lastName }}</td>
+          <td>{{ passenger.dateOfBirth | date: 'shortDate' }}</td>
+          <td>{{ passenger.passportNumber }}</td>
+          <td>{{ passenger.nationality }}</td>
+          <td>
+            <button class="btn btn-primary" (click)="editPassenger(passenger.id)">Edit</button>
+            <button class="btn btn-danger" (click)="deletePassenger(passenger.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Add/Edit Passenger Form -->
+    <div *ngIf="selectedPassenger">
+      <h3>{{ selectedPassenger.id ? 'Edit Passenger' : 'Add Passenger' }}</h3>
+      <form (ngSubmit)="savePassenger()">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" class="form-control" [(ngModel)]="selectedPassenger.firstName" name="firstName" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" class="form-control" [(ngModel)]="selectedPassenger.lastName" name="lastName" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="dateOfBirth">Date of Birth</label>
+          <input type="date" id="dateOfBirth" class="form-control" [(ngModel)]="selectedPassenger.dateOfBirth" name="dateOfBirth" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="passportNumber">Passport Number</label>
+          <input type="text" id="passportNumber" class="form-control" [(ngModel)]="selectedPassenger.passportNumber" name="passportNumber" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="nationality">Nationality</label>
+          <input type="text" id="nationality" class="form-control" [(ngModel)]="selectedPassenger.nationality" name="nationality" required />
+        </div>
+  
+        <button type="submit" class="btn btn-success">{{ selectedPassenger.id ? 'Update' : 'Add' }}</button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      </form>
+    </div>
+  </div>
+  

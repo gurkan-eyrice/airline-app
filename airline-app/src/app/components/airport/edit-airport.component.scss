@@ -1,0 +1,26 @@
+.edit-airport-container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+  
+    mat-card {
+      padding: 20px;
+    }
+  
+    mat-form-field {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+  
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+  
+    .error-message {
+      color: red;
+      margin-top: 20px;
+    }
+  }
+  

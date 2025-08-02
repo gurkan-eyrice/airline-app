@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35027.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{1E8AC105-FD6F-4F2C-B264-E2C89B6271F8}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyTicketAPI.Domain", "Core\FlyTicket.Domain\FlyTicketAPI.Domain.csproj", "{54C9F814-CADC-440B-AC04-988BAF2B94EE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyTicketAPI.Application", "Core\FlyTicketAPI.Application\FlyTicketAPI.Application.csproj", "{D8B55939-3B6E-47E7-BA1A-A00D64DFC124}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{C190D356-E1E7-4A40-A74D-4A00A74AC51F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyTicketAPI.Persistance", "Infrastructure\FlyTicketAPI.Persistance\FlyTicketAPI.Persistance.csproj", "{982ABCE9-F7CC-406E-862D-BB0F01AC980B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{3CA32918-6F54-444B-8D2B-4CB45C519599}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyTicketAPI.API", "Presentation\FlyTicketAPI.API\FlyTicketAPI.API.csproj", "{6EE6857F-B21D-4148-B5DC-BF258E0682C2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{54C9F814-CADC-440B-AC04-988BAF2B94EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{54C9F814-CADC-440B-AC04-988BAF2B94EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{54C9F814-CADC-440B-AC04-988BAF2B94EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{54C9F814-CADC-440B-AC04-988BAF2B94EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8B55939-3B6E-47E7-BA1A-A00D64DFC124}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8B55939-3B6E-47E7-BA1A-A00D64DFC124}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8B55939-3B6E-47E7-BA1A-A00D64DFC124}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8B55939-3B6E-47E7-BA1A-A00D64DFC124}.Release|Any CPU.Build.0 = Release|Any CPU
+		{982ABCE9-F7CC-406E-862D-BB0F01AC980B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{982ABCE9-F7CC-406E-862D-BB0F01AC980B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{982ABCE9-F7CC-406E-862D-BB0F01AC980B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{982ABCE9-F7CC-406E-862D-BB0F01AC980B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EE6857F-B21D-4148-B5DC-BF258E0682C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EE6857F-B21D-4148-B5DC-BF258E0682C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EE6857F-B21D-4148-B5DC-BF258E0682C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EE6857F-B21D-4148-B5DC-BF258E0682C2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{54C9F814-CADC-440B-AC04-988BAF2B94EE} = {1E8AC105-FD6F-4F2C-B264-E2C89B6271F8}
+		{D8B55939-3B6E-47E7-BA1A-A00D64DFC124} = {1E8AC105-FD6F-4F2C-B264-E2C89B6271F8}
+		{982ABCE9-F7CC-406E-862D-BB0F01AC980B} = {C190D356-E1E7-4A40-A74D-4A00A74AC51F}
+		{6EE6857F-B21D-4148-B5DC-BF258E0682C2} = {3CA32918-6F54-444B-8D2B-4CB45C519599}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {21305A97-6BDE-4BA8-B240-1CFF7BD589B7}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,68 @@
+<div class="container">
+    <h2>Users</h2>
+  
+    <!-- User List -->
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Phone Number</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.firstName }}</td>
+          <td>{{ user.lastName }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phoneNumber }}</td>
+          <td>{{ user.role }}</td>
+          <td>
+            <button class="btn btn-primary" (click)="editUser(user.id)">Edit</button>
+            <button class="btn btn-danger" (click)="deleteUser(user.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Add/Edit User Form -->
+    <div *ngIf="selectedUser">
+      <h3>{{ selectedUser.id ? 'Edit User' : 'Add User' }}</h3>
+      <form (ngSubmit)="saveUser()">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" class="form-control" [(ngModel)]="selectedUser.firstName" name="firstName" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" class="form-control" [(ngModel)]="selectedUser.lastName" name="lastName" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-control" [(ngModel)]="selectedUser.email" name="email" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="text" id="phoneNumber" class="form-control" [(ngModel)]="selectedUser.phoneNumber" name="phoneNumber" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="role">Role</label>
+          <select id="role" class="form-control" [(ngModel)]="selectedUser.role" name="role" required>
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+  
+        <button type="submit" class="btn btn-success">{{ selectedUser.id ? 'Update' : 'Add' }}</button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      </form>
+    </div>
+  </div>
+  

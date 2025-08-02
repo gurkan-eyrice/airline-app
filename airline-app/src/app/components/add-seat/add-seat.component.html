@@ -1,0 +1,39 @@
+<div class="container">
+    <h2>Add Seat</h2>
+  
+    <form (ngSubmit)="saveSeat(seatForm)" #seatForm="ngForm">
+      <div class="form-group">
+        <label for="flight">Flight</label>
+        <select id="flight" class="form-control" [(ngModel)]="seat.flightId" name="flightId" required>
+          <option *ngFor="let flight of flights" [value]="flight.id">
+            {{ flight.flightNumber }} ({{ flight.origin }} -> {{ flight.destination }})
+          </option>
+        </select>
+      </div>
+  
+      <div class="form-group">
+        <label for="seatNumber">Seat Number</label>
+        <input type="text" id="seatNumber" class="form-control" [(ngModel)]="seat.seatNumber" name="seatNumber" required />
+      </div>
+  
+      <div class="form-group">
+        <label for="class">Class</label>
+        <select id="class" class="form-control" [(ngModel)]="seat.class" name="class" required>
+          <option value="Economy">Economy</option>
+          <option value="Business">Business</option>
+          <option value="First">First</option>
+        </select>
+      </div>
+  
+      <div class="form-group">
+        <label for="isReserved">Is Reserved</label>
+        <select id="isReserved" class="form-control" [(ngModel)]="seat.isReserved" name="isReserved" required>
+          <option value="false">No</option>
+          <option value="true">Yes</option>
+        </select>
+      </div>
+  
+      <button type="submit" class="btn btn-success">Add Seat</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    </form>
+</div>

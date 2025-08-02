@@ -1,0 +1,31 @@
+// add-airport.component.scss
+
+/* Formun maksimum genişliğini ve ortalanmasını ayarlayın */
+form {
+    max-width: 600px; /* Form genişliğini belirleyin */
+    margin: 0 auto; /* Formu ortalayın */
+    padding: 20px; /* Formun etrafına iç boşluk ekleyin */
+    border-radius: 8px; /* Kenarları yuvarlatın */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Hafif gölge efekti ekleyin */
+    background-color: #fff; /* Arka plan rengini beyaz yapın */
+  }
+  
+  /* Form alanlarının genişliğini ayarlayın */
+  .mat-form-field {
+    width: 100%; /* Alanların tüm genişliği kaplamasını sağlayın */
+    margin-bottom: 16px; /* Alanlar arasında boşluk bırakın */
+  }
+  
+  /* Butonları hizalayın ve aralarına boşluk ekleyin */
+  .form-buttons {
+    display: flex;
+    justify-content: space-between; /* Butonları yatayda yayılacak şekilde hizalayın */
+    margin-top: 20px; /* Butonların üst kısmına boşluk ekleyin */
+  }
+  
+  /* Butonlar için stil ayarları */
+  button {
+    margin: 0 5px; /* Butonlar arasına boşluk ekleyin */
+    min-width: 120px; /* Buton genişliğini minimum olarak belirleyin */
+  }
+  

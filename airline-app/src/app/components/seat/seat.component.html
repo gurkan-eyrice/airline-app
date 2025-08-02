@@ -1,0 +1,66 @@
+<div class="container">
+    <h2>Seats</h2>
+  
+    <!-- Seat List -->
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Seat Number</th>
+          <th>Flight</th>
+          <th>Class</th>
+          <th>Reserved</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let seat of seats">
+          <td>{{ seat.seatNumber }}</td>
+          <td>{{ seat.flight?.flightNumber }}</td>
+          <td>{{ seat.class }}</td>
+          <td>{{ seat.isReserved ? 'Yes' : 'No' }}</td>
+          <td>
+            <button class="btn btn-primary" (click)="editSeat(seat.id)">Edit</button>
+            <button class="btn btn-danger" (click)="deleteSeat(seat.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Add/Edit Seat Form -->
+    <div *ngIf="selectedSeat">
+      <h3>{{ selectedSeat.id ? 'Edit Seat' : 'Add Seat' }}</h3>
+      <form (ngSubmit)="saveSeat()">
+        <div class="form-group">
+          <label for="flight">Flight</label>
+          <select id="flight" class="form-control" [(ngModel)]="selectedSeat.flightId" name="flightId" required>
+            <option *ngFor="let flight of flights" [value]="flight.id">
+              {{ flight.flightNumber }} ({{ flight.origin }} -> {{ flight.destination }})
+            </option>
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label for="seatNumber">Seat Number</label>
+          <input type="text" id="seatNumber" class="form-control" [(ngModel)]="selectedSeat.seatNumber" name="seatNumber" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="class">Class</label>
+          <select id="class" class="form-control" [(ngModel)]="selectedSeat.class" name="class" required>
+            <option value="Economy">Economy</option>
+            <option value="Business">Business</option>
+            <option value="First">First</option>
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label for="isReserved">Reserved</label>
+          <input type="checkbox" id="isReserved" [(ngModel)]="selectedSeat.isReserved" name="isReserved" />
+        </div>
+  
+        <button type="submit" class="btn btn-success">{{ selectedSeat.id ? 'Update' : 'Add' }}</button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      </form>
+    </div>
+  </div>
+  

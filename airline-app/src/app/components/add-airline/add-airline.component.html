@@ -1,0 +1,28 @@
+<form [formGroup]="airlineForm" (ngSubmit)="onSubmit()">
+  <mat-form-field>
+    <mat-label>Airline Name</mat-label>
+    <input matInput formControlName="Name" required>
+    <mat-error *ngIf="airlineForm.get('Name')?.hasError('required')">
+      Airline Name is required
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Country</mat-label>
+    <input matInput formControlName="Country" required>
+    <mat-error *ngIf="airlineForm.get('Country')?.hasError('required')">
+      Country is required
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>IATA Code</mat-label>
+    <input matInput formControlName="IATACode" required>
+    <mat-error *ngIf="airlineForm.get('IATACode')?.hasError('required')">
+      IATA Code is required
+    </mat-error>
+  </mat-form-field>
+
+  <button mat-button type="submit">Add Airline</button>
+  <button mat-button color="accent" (click)="cancel()">Cancel</button>
+</form>

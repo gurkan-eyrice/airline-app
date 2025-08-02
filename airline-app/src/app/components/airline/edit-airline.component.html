@@ -1,0 +1,31 @@
+<div class="edit-airline-container">
+    <h2>Edit Airline</h2>
+  
+    <mat-card *ngIf="airline">
+      <mat-card-content>
+        <mat-form-field appearance="fill">
+          <mat-label>Name</mat-label>
+          <input matInput [(ngModel)]="airline.name" />
+        </mat-form-field>
+  
+        <mat-form-field appearance="fill">
+          <mat-label>Country</mat-label>
+          <input matInput [(ngModel)]="airline.country" />
+        </mat-form-field>
+  
+        <mat-form-field appearance="fill">
+          <mat-label>IATA Code</mat-label>
+          <input matInput [(ngModel)]="airline.iataCode" />
+        </mat-form-field>
+  
+        <div class="actions">
+          <button mat-raised-button color="primary" (click)="saveChanges()">Save</button>
+          <button mat-raised-button color="accent" routerLink="/airlines">Cancel</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  
+    <mat-spinner *ngIf="isLoading"></mat-spinner>
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+  </div>
+  

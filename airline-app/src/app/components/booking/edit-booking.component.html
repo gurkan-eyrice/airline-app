@@ -1,0 +1,52 @@
+<div class="edit-booking-container">
+  <h2>Edit Booking</h2>
+
+  <mat-card *ngIf="booking">
+    <mat-card-content>
+      <mat-form-field appearance="fill">
+        <mat-label>User</mat-label>
+        <mat-select [(ngModel)]="booking.userId">
+          <mat-option *ngFor="let user of users" [value]="user.id">
+            {{ user.firstName }} {{ user.lastName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Flight</mat-label>
+        <mat-select [(ngModel)]="booking.flightId">
+          <mat-option *ngFor="let flight of flights" [value]="flight.id">
+            {{ flight.flightNumber }} ({{ flight.origin }} -> {{ flight.destination }})
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Booking Date</mat-label>
+        <input matInput type="date" [(ngModel)]="booking.bookingDate" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Status</mat-label>
+        <mat-select [(ngModel)]="booking.status">
+          <mat-option value="Confirmed">Confirmed</mat-option>
+          <mat-option value="Pending">Pending</mat-option>
+          <mat-option value="Cancelled">Cancelled</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Total Price</mat-label>
+        <input matInput type="number" [(ngModel)]="booking.totalPrice" />
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="saveChanges()">Save</button>
+        <button mat-raised-button color="accent" routerLink="/bookings">Cancel</button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-spinner *ngIf="isLoading"></mat-spinner>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+</div>

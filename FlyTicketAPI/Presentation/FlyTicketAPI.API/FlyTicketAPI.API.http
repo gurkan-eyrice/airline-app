@@ -1,0 +1,6 @@
+@FlyTicketAPI.API_HostAddress = http://localhost:5100
+
+GET {{FlyTicketAPI.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

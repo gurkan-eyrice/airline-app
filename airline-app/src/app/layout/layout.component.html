@@ -1,0 +1,25 @@
+<mat-toolbar color="primary">
+  <span>Airline App</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/airlines">Airlines</button>
+  <button mat-button routerLink="/flights">Flights</button>
+  <button mat-button routerLink="/bookings">Bookings</button>
+  <!-- Add more navigation buttons as needed -->
+</mat-toolbar>
+
+<div class="main-container">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" position="start" class="sidenav">
+      <mat-nav-list>
+        <a mat-list-item routerLink="/airlines">Airlines</a>
+        <a mat-list-item routerLink="/flights">Flights</a>
+        <a mat-list-item routerLink="/bookings">Bookings</a>
+        <!-- Add more sidebar links as needed -->
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

@@ -1,0 +1,93 @@
+.container {
+    margin-top: 20px;
+  
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+  
+    .table {
+      width: 100%;
+      margin-bottom: 20px;
+  
+      th, td {
+        text-align: center;
+        vertical-align: middle;
+      }
+  
+      .btn {
+        margin-right: 10px;
+      }
+    }
+  
+    /* Form Styling */
+    form {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+  
+      h3 {
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+  
+      .form-group {
+        margin-bottom: 15px;
+  
+        label {
+          font-weight: bold;
+        }
+  
+        select, input {
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          padding: 8px;
+          width: 100%;
+          font-size: 1rem;
+        }
+      }
+  
+      .btn {
+        margin-right: 10px;
+      }
+  
+      .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+  
+        &:hover {
+          background-color: #218838;
+          border-color: #1e7e34;
+        }
+      }
+  
+      .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+  
+        &:hover {
+          background-color: #5a6268;
+          border-color: #545b62;
+        }
+      }
+    }
+  
+    /* Responsive Styling */
+    @media (max-width: 768px) {
+      .table {
+        font-size: 0.9rem;
+      }
+  
+      form {
+        padding: 15px;
+      }
+  
+      .btn {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+    }
+  }
+  

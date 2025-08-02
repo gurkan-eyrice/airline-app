@@ -1,0 +1,73 @@
+# ----------------------------------------
+# .NET / Visual Studio
+# ----------------------------------------
+
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+
+# Configuration dosyaları (kişisel tercihe göre ignore edilir)
+appsettings.json
+appsettings.Development.json
+
+# ----------------------------------------
+# Angular / Node.js
+# ----------------------------------------
+
+# Output klasörleri
+**/dist/
+**/tmp/
+**/out-tsc/
+**/.angular/cache
+
+# Node.js modülleri
+**/node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Coverage raporları
+coverage/
+
+# ----------------------------------------
+# IDE ve Editor Ayarları
+# ----------------------------------------
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains (WebStorm, Rider, IntelliJ)
+.idea/
+*.iml
+
+# Diğer editörler
+*.sublime-workspace
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# ----------------------------------------
+# Sistem Dosyaları
+# ----------------------------------------
+
+.DS_Store
+Thumbs.db
+
+# ----------------------------------------
+# Diğer gereksiz dosyalar
+# ----------------------------------------
+
+libpeerconnection.log
+testem.log
+/connect.lock
+.sass-cache/
+typings/
+.history/
+.env
